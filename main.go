@@ -501,10 +501,10 @@ func generateReport(lines []string, patterns []Pattern, rl *readline.Instance) {
 
 		fmt.Printf("      # Pattern %d: %s\n", i+1, p.Name)
 		fmt.Println("      - match:")
-		fmt.Printf("          selector: \"%s\"\n", selector)
+		fmt.Printf("          selector: '%s'\n", selector)
 		fmt.Println("          stages:")
 		fmt.Println("            - regex:")
-		fmt.Printf("                expression: \"%s\"\n", p.Expression)
+		fmt.Printf("                expression: '%s'\n", p.Expression)
 
 		// Extract field names and categorize
 		names := p.Regex.SubexpNames()
@@ -544,10 +544,9 @@ func generateReport(lines []string, patterns []Pattern, rl *readline.Instance) {
 
 	// Fallback for unmatched
 	lastSelector := fmt.Sprintf("{job=\"%s\", parse_state!~\".+\"}", jobName)
-	fmt.Println("")
 	fmt.Println("      # Fallback: logs that didn't match any pattern")
 	fmt.Println("      - match:")
-	fmt.Printf("          selector: \"%s\"\n", lastSelector)
+	fmt.Printf("          selector: '%s'\n", lastSelector)
 	fmt.Println("          stages:")
 	fmt.Println("            - static_labels:")
 	fmt.Println("                parse_state: failed")
